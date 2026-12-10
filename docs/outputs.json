@@ -1,0 +1,177 @@
+{
+ "chapter_2_coding_first_neurons/2.1_single_neuron.py": {
+  "returncode": 0,
+  "stdout": "4.8\n",
+  "plot": null
+ },
+ "chapter_2_coding_first_neurons/2.2_a_layer_of_neurons.py": {
+  "returncode": 0,
+  "stdout": "[4.8, 1.21, 2.385]\n",
+  "plot": null
+ },
+ "chapter_2_coding_first_neurons/2.3_a_layer_of_neurons.py": {
+  "returncode": 0,
+  "stdout": "[4.8, 1.21, 2.385]\n",
+  "plot": null
+ },
+ "chapter_2_coding_first_neurons/2.4_single_neuron_with_numpy.py": {
+  "returncode": 0,
+  "stdout": "4.8\n",
+  "plot": null
+ },
+ "chapter_2_coding_first_neurons/2.5_a_layer_of_neurons_with_numpy.py": {
+  "returncode": 0,
+  "stdout": "[4.8   1.21  2.385]\n",
+  "plot": null
+ },
+ "chapter_2_coding_first_neurons/2.6_a_layer_of_neurons_and_batch_of_data.py": {
+  "returncode": 0,
+  "stdout": "[[ 4.8    1.21   2.385]\n [ 8.9   -1.81   0.2  ]\n [ 1.41   1.051  0.026]]\n",
+  "plot": null
+ },
+ "chapter_3_adding_layers/3.1_adding_layers.py": {
+  "returncode": 0,
+  "stdout": "[[ 0.5031  -1.04185 -2.03875]\n [ 0.2434  -2.7332  -5.7633 ]\n [-0.99314  1.41254 -0.35655]]\n",
+  "plot": null
+ },
+ "chapter_3_adding_layers/3.2_training_data.py": {
+  "returncode": 0,
+  "stdout": "",
+  "plot": "img/3.2_training_data.png"
+ },
+ "chapter_3_adding_layers/3.3_deep_layer_class.py": {
+  "returncode": 0,
+  "stdout": "[[ 0.0000000e+00  0.0000000e+00  0.0000000e+00]\n [-1.0475188e-04  1.1395361e-04 -4.7983500e-05]\n [-2.7414842e-04  3.1729150e-04 -8.6921798e-05]\n [-4.2188365e-04  5.2666257e-04 -5.5912682e-05]\n [-5.7707680e-04  7.1401405e-04 -8.9430439e-05]]\n[[0.         0.        ]\n [0.00299556 0.00964661]\n [0.01288097 0.01556285]\n [0.02997479 0.0044481 ]\n [0.03931246 0.00932828]]\n",
+  "plot": null
+ },
+ "chapter_4_activation_function/4.1_relu_activation_function.py": {
+  "returncode": 0,
+  "stdout": "[0, 2, 0, 3.3, 0, 1.1, 2.2, 0]\n[0.  2.  0.  3.3 0.  1.1 2.2 0. ]\n",
+  "plot": null
+ },
+ "chapter_4_activation_function/4.2_relu_activation_class.py": {
+  "returncode": 0,
+  "stdout": "[[0.         0.         0.        ]\n [0.         0.00011395 0.        ]\n [0.         0.00031729 0.        ]\n [0.         0.00052666 0.        ]\n [0.         0.00071401 0.        ]]\n",
+  "plot": null
+ },
+ "chapter_4_activation_function/4.3.1_softmax_activation_function_numpy.py": {
+  "returncode": 0,
+  "stdout": "[0.89528266 0.02470831 0.08000903]\n",
+  "plot": null
+ },
+ "chapter_4_activation_function/4.3_softmax_activation_function.py": {
+  "returncode": 0,
+  "stdout": "[0.8952826639573506, 0.024708306782070668, 0.08000902926057876]\n",
+  "plot": null
+ },
+ "chapter_4_activation_function/4.4_softmax_activation_on_batch.py": {
+  "returncode": 0,
+  "stdout": "[[0.33333334 0.33333334 0.33333334]\n [0.33333316 0.3333332  0.33333364]\n [0.33333287 0.3333329  0.33333418]\n [0.3333326  0.33333263 0.33333477]\n [0.33333233 0.3333324  0.33333528]]\n",
+  "plot": null
+ },
+ "chapter_5_calculating_network_error_with_loss/5.1_categorical_cross_entropy_loss.py": {
+  "returncode": 0,
+  "stdout": "0.35667494393873245\n",
+  "plot": null
+ },
+ "chapter_5_calculating_network_error_with_loss/5.2_categorical_cross_entropy_with_batch_softmax_outputs.py": {
+  "returncode": 0,
+  "stdout": "0.38506088005216804\n",
+  "plot": null
+ },
+ "chapter_5_calculating_network_error_with_loss/5.3_categorical_cross_entropy_class.py": {
+  "returncode": 0,
+  "stdout": "[[0.33333334 0.33333334 0.33333334]\n [0.33333316 0.3333332  0.33333364]\n [0.33333287 0.3333329  0.33333418]\n [0.3333326  0.33333263 0.33333477]\n [0.33333233 0.3333324  0.33333528]]\nLoss: 1.0986104\n",
+  "plot": null
+ },
+ "chapter_5_calculating_network_error_with_loss/5.4_accuracy.py": {
+  "returncode": 0,
+  "stdout": "[[0.33333334 0.33333334 0.33333334]\n [0.33333316 0.3333332  0.33333364]\n [0.33333287 0.3333329  0.33333418]\n [0.3333326  0.33333263 0.33333477]\n [0.33333233 0.3333324  0.33333528]]\nLoss: 1.0986104\nAccuracy: 0.34\n",
+  "plot": null
+ },
+ "chapter_6_introduction_to_optimizations/6.1_optimization_by_random_weights_and_biases.py": {
+  "returncode": 0,
+  "stdout": "New set of weights found, iterations:  0 Loss: 1.0987684 Accuracy: 0.3333333333333333\nNew set of weights found, iterations:  1 Loss: 1.0987465 Accuracy: 0.3333333333333333\nNew set of weights found, iterations:  5 Loss: 1.0976487 Accuracy: 0.3333333333333333\nNew set of weights found, iterations:  6 Loss: 1.097202 Accuracy: 0.3333333333333333\nNew set of weights found, iterations:  10 Loss: 1.0938749 Accuracy: 0.3333333333333333\nNew set of weights found, iterations:  19 Loss: 1.0935849 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  20 Loss: 1.0908297 Accuracy: 0.3333333333333333\nNew set of weights found, iterations:  21 Loss: 1.0905013 Accuracy: 0.3333333333333333\nNew set of weights found, iterations:  22 Loss: 1.0879314 Accuracy: 0.3333333333333333\nNew set of weights found, iterations:  24 Loss: 1.0856307 Accuracy: 0.3333333333333333\nNew set of weights found, iterations:  25 Loss: 1.0801181 Accuracy: 0.35\nNew set of weights found, iterations:  29 Loss: 1.0725244 Accuracy: 0.5266666666666666\nNew set of weights found, iterations:  30 Loss: 1.0724432 Accuracy: 0.3466666666666667\nNew set of weights found, iterations:  31 Loss: 1.0636086 Accuracy: 0.5333333333333333\nNew set of weights found, iterations:  32 Loss: 1.0599552 Accuracy: 0.6366666666666667\nNew set of weights found, iterations:  35 Loss: 1.0583049 Accuracy: 0.4533333333333333\nNew set of weights found, iterations:  36 Loss: 1.0570958 Accuracy: 0.3466666666666667\nNew set of weights found, iterations:  39 Loss: 1.0469419 Accuracy: 0.48333333333333334\nNew set of weights found, iterations:  42 Loss: 1.0451386 Accuracy: 0.6333333333333333\nNew set of weights found, iterations:  43 Loss: 1.0374923 Accuracy: 0.6033333333333334\nNew set of weights found, iterations:  48 Loss: 1.0303522 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  49 Loss: 1.0292586 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  60 Loss: 1.021054 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  62 Loss: 1.0210088 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  63 Loss: 1.0170832 Accuracy: 0.6633333333333333\nNew set of weights found, iterations:  64 Loss: 1.0135772 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  65 Loss: 1.0120343 Accuracy: 0.66\nNew set of weights found, iterations:  68 Loss: 1.0069221 Accuracy: 0.6433333333333333\nNew set of weights found, iterations:  70 Loss: 0.9911095 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  74 Loss: 0.97599334 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  75 Loss: 0.9725516 Accuracy: 0.67\nNew set of weights found, iterations:  77 Loss: 0.9714911 Accuracy: 0.7133333333333334\nNew set of weights found, iterations:  87 Loss: 0.95410764 Accuracy: 0.7966666666666666\nNew set of weights found, iterations:  89 Loss: 0.9436863 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  93 Loss: 0.9362148 Accuracy: 0.65\nNew set of weights found, iterations:  95 Loss: 0.92910564 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  97 Loss: 0.9277446 Accuracy: 0.7333333333333333\nNew set of weights found, iterations:  102 Loss: 0.91819257 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  105 Loss: 0.9153189 Accuracy: 0.6466666666666666\nNew set of weights found, iterations:  107 Loss: 0.9071464 Accuracy: 0.6466666666666666\nNew set of weights found, iterations:  114 Loss: 0.8988214 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  116 Loss: 0.89690137 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  117 Loss: 0.89097536 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  121 Loss: 0.87916565 Accuracy: 0.6633333333333333\nNew set of weights found, iterations:  125 Loss: 0.8771758 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  130 Loss: 0.86686075 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  135 Loss: 0.8438273 Accuracy: 0.79\nNew set of weights found, iterations:  137 Loss: 0.83247876 Accuracy: 0.6733333333333333\nNew set of weights found, iterations:  138 Loss: 0.824671 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  140 Loss: 0.8202214 Accuracy: 0.6866666666666666\nNew set of weights found, iterations:  141 Loss: 0.806276 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  142 Loss: 0.7867625 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  143 Loss: 0.76998353 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  148 Loss: 0.7595103 Accuracy: 0.6966666666666667\nNew set of weights found, iterations:  149 Loss: 0.74588805 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  151 Loss: 0.74426425 Accuracy: 0.6666666666666666\nNew set of weights found, iterations:  152 Loss: 0.73390484 Accuracy: 0.8433333333333334\nNew set of weights found, iterations:  156 Loss: 0.7235515 Accuracy: 0.87\nNew set of weights found, iterations:  160 Loss: 0.7049076 Accuracy: 0.9066666666666666\nNew set of weights found, iterations:  162 Loss: 0.70258695 Accuracy: 0.8666666666666667\nNew set of weights found, iterations:  164 Loss: 0.6955316 Accuracy: 0.9066666666666666\nNew set of weights found, iterations:  172 Loss: 0.68481696 Accuracy: 0.8466666666666667\nNew set of weights found, iterations:  173 Loss: 0.6784652 Accuracy: 0.8366666666666667\nNew set of weights found, iterations:  174 Loss: 0.6691457 Accuracy: 0.8166666666666667\nNew set of weights found, iterations:  175 Loss: 0.6636736 Accuracy: 0.8166666666666667\nNew set of weights found, iterations:  176 Loss: 0.6603196 Accuracy: 0.8366666666666667\nNew set of weights found, iterations:  178 Loss: 0.6574357 Accuracy: 0.8533333333333334\nNew set of weights found, iterations:  179 Loss: 0.64556926 Accuracy: 0.79\nNew set of weights found, iterations:  183 Loss: 0.63866717 Accuracy: 0.7633333333333333\nNew set of weights found, iterations:  186 Loss: 0.62016314 Accuracy: 0.7866666666666666\nNew set of weights found, iterations:  190 Loss: 0.60920006 Accuracy: 0.6966666666666667\nNew set of weights found, iterations:  191 Loss: 0.6007828 Accuracy: 0.7466666666666667\nNew set of weights found, iterations:  192 Loss: 0.5926363 Accuracy: 0.8233333333333334\nNew set of weights found, iterations:  194 Loss: 0.5758982 Accuracy: 0.8766666666666667\nNew set of weights found, iterations:  195 Loss: 0.5737089 Accuracy: 0.86\nNew set of weights found, iterations:  197 Loss: 0.56327796 Accuracy: 0.8566666666666667\nNew set of weights found, iterations:  198 Loss: 0.54802585 Accuracy: 0.87\nNew set of weights found, iterations:  200 Loss: 0.54466957 Accuracy: 0.8933333333333333\nNew set of weights found, iterations:  202 Loss: 0.5346576 Accuracy: 0.8833333333333333\nNew set of weights found, iterations:  204 Loss: 0.53411466 Accuracy: 0.9166666666666666\nNew set of weights found, iterations:  206 Loss: 0.53295857 Accuracy: 0.9133333333333333\nNew set of weights found, iterations:  209 Loss: 0.524214 Accuracy: 0.9166666666666666\nNew set of weights found, iterations:  211 Loss: 0.5214254 Accuracy: 0.9133333333333333\nNew set of weights found, iterations:  212 Loss: 0.52116674 Accuracy: 0.9133333333333333\nNew set of weights found, iterations:  213 Loss: 0.5104606 Accuracy: 0.9133333333333333\nNew set of weights found, iterations:  215 Loss: 0.50765043 Accuracy: 0.91\nNew set of weights found, iterations:  217 Loss: 0.50628793 Accuracy: 0.89\nNew set of weights found, iterations:  225 Loss: 0.49712422 Accuracy: 0.9066666666666666\nNew set of weights found, iterations:  226 Loss: 0.49229547 Accuracy: 0.8933333333333333\nNew set of weights found, iterations:  228 Loss: 0.49038842 Accuracy: 0.9133333333333333\nNew set of weights found, iterations:  229 Loss: 0.48964763 Accuracy: 0.91\nNew set of weights found, iterations:  231 Loss: 0.47616988 Accuracy: 0.8966666666666666\nNew set of weights found, iterations:  232 Loss: 0.47503555 Accuracy: 0.9066666666666666\nNew set of weights found, iterations:  235 Loss: 0.47463572 Accuracy: 0.9\nNew set of weights found, iterations:  239 Loss: 0.47196954 Accuracy: 0.9066666666666666\nNew set of weights found, iterations:  243 Loss: 0.46522033 Accuracy: 0.9\nNew set of weights found, iterations:  250 Loss: 0.4561661 Accuracy: 0.9066666666666666\nNew set of weights found, iterations:  256 Loss: 0.45460036 Accuracy: 0.8833333333333333\nNew set of weights found, iterations:  262 Loss: 0.4544474 Accuracy: 0.8866666666666667\nNew set of weights found, iterations:  265 Loss: 0.44849455 Accuracy: 0.9033333333333333\nNew set of weights found, iterations:  266 Loss: 0.44609842 Accuracy: 0.91\nNew set of weights found, iterations:  269 Loss: 0.44239476 Accuracy: 0.91\nNew set of weights found, iterations:  272 Loss: 0.4422342 Accuracy: 0.9066666666666666\nNew set of weights found, iterations:  273 Loss: 0.43862367 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  274 Loss: 0.43603766 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  277 Loss: 0.41320065 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  280 Loss: 0.40165317 Accuracy: 0.9133333333333333\nNew set of weights found, iterations:  286 Loss: 0.40059516 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  287 Loss: 0.39764303 Accuracy: 0.93\nNew set of weights found, iterations:  288 Loss: 0.3949824 Accuracy: 0.93\nNew set of weights found, iterations:  294 Loss: 0.39064783 Accuracy: 0.92\nNew set of weights found, iterations:  296 Loss: 0.38514143 Accuracy: 0.92\nNew set of weights found, iterations:  297 Loss: 0.381598 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  302 Loss: 0.38139647 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  303 Loss: 0.37614176 Accuracy: 0.92\nNew set of weights found, iterations:  309 Loss: 0.36768183 Accuracy: 0.91\nNew set of weights found, iterations:  313 Loss: 0.3609076 Accuracy: 0.9166666666666666\nNew set of weights found, iterations:  316 Loss: 0.36045587 Accuracy: 0.9166666666666666\nNew set of weights found, iterations:  321 Loss: 0.3583477 Accuracy: 0.9133333333333333\nNew set of weights found, iterations:  322 Loss: 0.3547752 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  327 Loss: 0.35104886 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  330 Loss: 0.34650895 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  332 Loss: 0.33828336 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  334 Loss: 0.33724326 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  338 Loss: 0.32472056 Accuracy: 0.93\nNew set of weights found, iterations:  343 Loss: 0.32345867 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  345 Loss: 0.32174462 Accuracy: 0.93\nNew set of weights found, iterations:  347 Loss: 0.32061502 Accuracy: 0.92\nNew set of weights found, iterations:  348 Loss: 0.31615657 Accuracy: 0.93\nNew set of weights found, iterations:  351 Loss: 0.30845773 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  354 Loss: 0.30489177 Accuracy: 0.92\nNew set of weights found, iterations:  355 Loss: 0.29995218 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  363 Loss: 0.29957393 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  366 Loss: 0.29841217 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  372 Loss: 0.28985375 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  378 Loss: 0.28417572 Accuracy: 0.93\nNew set of weights found, iterations:  382 Loss: 0.28351796 Accuracy: 0.93\nNew set of weights found, iterations:  389 Loss: 0.27943885 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  392 Loss: 0.27722925 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  405 Loss: 0.27528533 Accuracy: 0.9133333333333333\nNew set of weights found, iterations:  406 Loss: 0.27460143 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  408 Loss: 0.2710612 Accuracy: 0.9133333333333333\nNew set of weights found, iterations:  411 Loss: 0.2694756 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  412 Loss: 0.2649215 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  413 Loss: 0.26160672 Accuracy: 0.92\nNew set of weights found, iterations:  414 Loss: 0.26027718 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  418 Loss: 0.25994134 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  422 Loss: 0.25397167 Accuracy: 0.92\nNew set of weights found, iterations:  423 Loss: 0.2534732 Accuracy: 0.9133333333333333\nNew set of weights found, iterations:  424 Loss: 0.24422455 Accuracy: 0.9166666666666666\nNew set of weights found, iterations:  425 Loss: 0.24326663 Accuracy: 0.9133333333333333\nNew set of weights found, iterations:  439 Loss: 0.2412502 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  445 Loss: 0.23965162 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  449 Loss: 0.234785 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  456 Loss: 0.23242655 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  457 Loss: 0.2322637 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  474 Loss: 0.23186895 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  475 Loss: 0.23104398 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  477 Loss: 0.22904079 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  478 Loss: 0.2289004 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  489 Loss: 0.22750992 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  502 Loss: 0.22545515 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  507 Loss: 0.22383133 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  514 Loss: 0.2208256 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  520 Loss: 0.22062747 Accuracy: 0.9166666666666666\nNew set of weights found, iterations:  521 Loss: 0.2165533 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  524 Loss: 0.21591477 Accuracy: 0.9166666666666666\nNew set of weights found, iterations:  525 Loss: 0.21488297 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  538 Loss: 0.21203747 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  544 Loss: 0.20863405 Accuracy: 0.9133333333333333\nNew set of weights found, iterations:  552 Loss: 0.20513496 Accuracy: 0.91\nNew set of weights found, iterations:  555 Loss: 0.2047587 Accuracy: 0.9133333333333333\nNew set of weights found, iterations:  558 Loss: 0.20348953 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  563 Loss: 0.20212303 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  570 Loss: 0.2020175 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  575 Loss: 0.20133626 Accuracy: 0.9166666666666666\nNew set of weights found, iterations:  576 Loss: 0.19818096 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  577 Loss: 0.1979749 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  610 Loss: 0.19575574 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  626 Loss: 0.19487213 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  628 Loss: 0.19254844 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  631 Loss: 0.19105764 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  644 Loss: 0.19082291 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  647 Loss: 0.19066371 Accuracy: 0.9133333333333333\nNew set of weights found, iterations:  649 Loss: 0.19047658 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  653 Loss: 0.18974443 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  690 Loss: 0.18965825 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  691 Loss: 0.18952242 Accuracy: 0.93\nNew set of weights found, iterations:  696 Loss: 0.18931495 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  716 Loss: 0.18833007 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  719 Loss: 0.18805136 Accuracy: 0.93\nNew set of weights found, iterations:  722 Loss: 0.1872989 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  748 Loss: 0.18719813 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  753 Loss: 0.18649131 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  779 Loss: 0.18517219 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  812 Loss: 0.1845271 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  817 Loss: 0.18398914 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  819 Loss: 0.18363124 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  830 Loss: 0.18298864 Accuracy: 0.9166666666666666\nNew set of weights found, iterations:  841 Loss: 0.18236092 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  846 Loss: 0.18167426 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  847 Loss: 0.1813782 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  856 Loss: 0.18133405 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  864 Loss: 0.18020004 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  870 Loss: 0.17998208 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  878 Loss: 0.17942198 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  886 Loss: 0.17817551 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  907 Loss: 0.17794047 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  915 Loss: 0.17786074 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  922 Loss: 0.17780478 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  925 Loss: 0.17758259 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  969 Loss: 0.17719762 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  991 Loss: 0.17705636 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  1002 Loss: 0.177028 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  1005 Loss: 0.17693754 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  1007 Loss: 0.17624566 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  1013 Loss: 0.17598784 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  1020 Loss: 0.17577194 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  1081 Loss: 0.17557582 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  1082 Loss: 0.17552829 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  1088 Loss: 0.1754014 Accuracy: 0.93\nNew set of weights found, iterations:  1089 Loss: 0.1746804 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  1157 Loss: 0.17457508 Accuracy: 0.93\nNew set of weights found, iterations:  1162 Loss: 0.17454481 Accuracy: 0.93\nNew set of weights found, iterations:  1173 Loss: 0.17433043 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  1177 Loss: 0.17432213 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  1279 Loss: 0.17415428 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  1370 Loss: 0.17404857 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  1371 Loss: 0.17389563 Accuracy: 0.9233333333333333\nNew set of weights found, iterations:  1406 Loss: 0.17383522 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  1447 Loss: 0.17379661 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  1601 Loss: 0.17365214 Accuracy: 0.9266666666666666\nNew set of weights found, iterations:  1653 Loss: 0.17341845 Accuracy: 0.93\nNew set of weights found, iterations:  1682 Loss: 0.1731208 Accuracy: 0.9333333333333333\nNew set of weights found, iterations:  1819 Loss: 0.17306708 Accuracy: 0.9366666666666666\nNew set of weights found, iterations:  1821 Loss: 0.17294748 Accuracy: 0.9333333333333333\nNew set of weights found, iterations:  2221 Loss: 0.17294282 Accuracy: 0.93\nNew set of weights found, iterations:  2575 Loss: 0.17288338 Accuracy: 0.9333333333333333\nNew set of weights found, iterations:  3079 Loss: 0.17281877 Accuracy: 0.9333333333333333\nNew set of weights found, iterations:  5383 Loss: 0.17281146 Accuracy: 0.9333333333333333\nNew set of weights found, iterations:  5973 Loss: 0.17280106 Accuracy: 0.9333333333333333\nNew set of weights found, iterations:  7446 Loss: 0.17280102 Accuracy: 0.9333333333333333\nNew set of weights found, iterations:  9397 Loss: 0.17279711 Accuracy: 0.93\n",
+  "plot": null
+ },
+ "chapter_7_Derivatives/7.1_the_slope.py": {
+  "returncode": 0,
+  "stdout": "4.0019999999998355\n",
+  "plot": null
+ },
+ "chapter_7_Derivatives/7.2_the_numerical_derivatives.py": {
+  "returncode": 0,
+  "stdout": "",
+  "plot": "img/7.2_the_numerical_derivatives.png"
+ },
+ "chapter_7_Derivatives/7.3_the_numerical_derivatives_full.py": {
+  "returncode": 0,
+  "stdout": "(2, 8) (2.0001, 8.000800020000002)\n8.000199999998785\nApproximate derivative of f(x) where x = 2 is 8.000199999998785\n",
+  "plot": "img/7.3_the_numerical_derivatives_full.png"
+ },
+ "chapter_7_Derivatives/7.4_the_numerical_derivatives_full_2.py": {
+  "returncode": 0,
+  "stdout": "(0, 0) (0.0001, 2e-08)\n0.00019999999999999998\n(1, 2) (1.0001, 2.00040002)\n4.0001999999987845\n(2, 8) (2.0001, 8.000800020000002)\n8.000199999998785\n(3, 18) (3.0001, 18.001200020000002)\n12.000199999998785\n(4, 32) (4.0001, 32.00160002)\n16.000200000016548\n",
+  "plot": "img/7.4_the_numerical_derivatives_full_2.png"
+ },
+ "chapter_9_backpropagation/9.10_softmax_activation_derivative_implementation.py": {
+  "returncode": 0,
+  "stdout": "[[0.7]\n [0.1]\n [0.2]]\n[[1. 0. 0.]\n [0. 1. 0.]\n [0. 0. 1.]]\n[[0.7 0.  0. ]\n [0.  0.1 0. ]\n [0.  0.  0.2]]\n[[0.7 0.  0. ]\n [0.  0.1 0. ]\n [0.  0.  0.2]]\n[[0.49 0.07 0.14]\n [0.07 0.01 0.02]\n [0.14 0.02 0.04]]\n[[0.7]\n [0.1]\n [0.2]]\n[[ 0.21 -0.07 -0.14]\n [-0.07  0.09 -0.02]\n [-0.14 -0.02  0.16]]\n",
+  "plot": null
+ },
+ "chapter_9_backpropagation/9.11_softmax_classifier_combined.py": {
+  "returncode": 0,
+  "stdout": "",
+  "plot": null
+ },
+ "chapter_9_backpropagation/9.12_full_code_upto_backpropagation.py": {
+  "returncode": 0,
+  "stdout": "[[0.33333334 0.33333334 0.33333334]\n [0.33333316 0.3333332  0.33333364]\n [0.33333287 0.3333329  0.33333418]\n [0.3333326  0.33333263 0.33333477]\n [0.33333233 0.3333324  0.33333528]]\nloss: 1.0986104\nacc: 0.34\ndense1 dweights:\n [[ 1.5766358e-04  7.8368575e-05  4.7324407e-05]\n [ 1.8161036e-04  1.1045571e-05 -3.3096312e-05]]\ndense1 dbiases:\n [[-3.6055347e-04  9.6611722e-05 -1.0367142e-04]]\ndense2 dweights:\n [[ 5.4410957e-05  1.0741142e-04 -1.6182236e-04]\n [-4.0791339e-05 -7.1678100e-05  1.1246944e-04]\n [-5.3011296e-05  8.5817286e-05 -3.2805994e-05]]\ndense2 dbiases:\n [[-1.0732794e-05 -9.4590941e-06  2.0027626e-05]]\n",
+  "plot": null
+ },
+ "chapter_9_backpropagation/9.1_input_and_weight_multiplication.py": {
+  "returncode": 0,
+  "stdout": "-3.0 2.0 6.0 1.0\n6.0\n6.0\n",
+  "plot": null
+ },
+ "chapter_9_backpropagation/9.2_backward_pass.py": {
+  "returncode": 0,
+  "stdout": "xw0, xw1, xw2, b:  -3.0 2.0 6.0 1.0\nz:  6.0\ny:  6.0\ndrelu_dz:  1.0\ndrelu_dxw0:  1.0\ndrelu_dxw1:  1.0\ndrelu_dxw2:  1.0\ndrelu_db:  1.0\ndrelu_dx0:  -3.0\ndrelu_dx1:  -1.0\ndrelu_dx2:  2.0\ndrelu_dw0:  1.0\ndrelu_dw1:  -2.0\ndrelu_dw2:  3.0\n",
+  "plot": null
+ },
+ "chapter_9_backpropagation/9.3_backward_pass_layer_of_neurons.py": {
+  "returncode": 0,
+  "stdout": "[[ 0.44  0.44  0.44]\n [-0.38 -0.38 -0.38]\n [-0.07 -0.07 -0.07]\n [ 1.37  1.37  1.37]]\ndinputs in np.dot: [ 0.44 -0.38 -0.07  1.37]\n",
+  "plot": null
+ },
+ "chapter_9_backpropagation/9.4_backward_pass_layer_of_dvalues.py": {
+  "returncode": 0,
+  "stdout": "dinputs:\n [[ 0.44 -0.38 -0.07  1.37]\n [ 0.88 -0.76 -0.14  2.74]\n [ 1.32 -1.14 -0.21  4.11]]\ndweights:\n [[ 0.5  0.5  0.5]\n [20.1 20.1 20.1]\n [10.9 10.9 10.9]\n [ 4.1  4.1  4.1]]\ndbiases:\n [[6. 6. 6.]]\n",
+  "plot": null
+ },
+ "chapter_9_backpropagation/9.5_backward_pass_z_values.py": {
+  "returncode": 0,
+  "stdout": "[[1 1 0 0]\n [1 0 0 1]\n [0 1 1 0]]\n[[ 1  2  0  0]\n [ 5  0  0  8]\n [ 0 10 11  0]]\n",
+  "plot": null
+ },
+ "chapter_9_backpropagation/9.6_backward_pass_z_values_2.py": {
+  "returncode": 0,
+  "stdout": "[[ 1  2  0  0]\n [ 5  0  0  8]\n [ 0 10 11  0]]\n",
+  "plot": null
+ },
+ "chapter_9_backpropagation/9.7_backward_pass_relu.py": {
+  "returncode": 0,
+  "stdout": "[[ 0.179515   0.5003665 -0.262746 ]\n [ 0.742093  -0.9152577 -0.2758402]\n [-0.510153   0.2529017  0.1629592]\n [ 0.971328  -0.5021842  0.8636583]]\n[[1.98489  2.997739 0.497389]]\n",
+  "plot": null
+ },
+ "chapter_9_backpropagation/9.8_layer_dense_and_activation_relu_with_backward_function.py": {
+  "returncode": 0,
+  "stdout": "",
+  "plot": null
+ },
+ "chapter_9_backpropagation/9.9_categorical_cross_entropy_implementation.py": {
+  "returncode": 0,
+  "stdout": "",
+  "plot": null
+ }
+}
