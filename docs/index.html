@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A neural network from scratch: study code for chapters 2 to 9</title>
+<meta name="description" content="Python and NumPy code written chapter by chapter while working through the book Neural Networks from Scratch in Python by Harrison Kinsley and Daniel Kukieła. Every number on this page was printed by running the code.">
+<meta name="theme-color" content="#f4f5f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315181b'/%3E%3Ccircle cx='9' cy='10' r='3' fill='%23f4f5f1'/%3E%3Ccircle cx='9' cy='22' r='3' fill='%23f4f5f1'/%3E%3Ccircle cx='23' cy='16' r='4' fill='%2366b3e3'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono"; /* taste-skill-ignore: used only for real code in <pre> */src:url("fonts/jetbrains-mono.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{
+  --ground:#f4f5f1;--step:#e8eae3;--ink:#15181b;--ink-2:#3d434a;
+  --accent:#1d6fa5;--accent-ink:#ffffff;--warn:#c0392b;
+  --code-bg:#15181b;--code-ink:#e9ece6;--code-dim:#a9b1ba;
+  --pad:clamp(20px,4vw,56px);--max:1280px;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  /* taste-skill-ignore: code blocks only */
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 19px/1.55 var(--serif);font-optical-sizing:auto;overflow-x:clip}
+::selection{background:var(--accent);color:#fff}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;z-index:10}
+.skip:focus{left:8px}
+
+/* bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
+.mark{font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;letter-spacing:-.01em;display:inline-flex;align-items:center;min-height:44px}
+.bar nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.bar nav a{color:var(--ink);text-decoration:none;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;background:var(--accent);color:var(--accent-ink);font:600 17px/1 var(--serif);text-decoration:none;border-radius:999px;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px}
+.bar nav a.btn{min-height:44px;font-size:16px;padding:0 18px;color:var(--accent-ink)}
+.bar nav a.btn:hover{color:#fff;text-decoration:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(340px,.6fr);gap:clamp(32px,5vw,80px);align-items:center;padding-top:clamp(40px,7vw,96px);padding-bottom:clamp(80px,10vw,140px)}
+h1{font-size:clamp(44px,5.4vw,78px);line-height:.98;letter-spacing:-.03em;font-weight:600;margin:0;max-width:none;text-wrap:balance}
+.lede{font-size:clamp(20px,1.7vw,24px);line-height:1.45;margin:36px 0 36px;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.hero-actions a.plain{color:var(--ink);font-size:17px;min-height:44px;display:inline-flex;align-items:center}
+
+/* live neuron */
+.neuron{background:var(--ink);color:var(--code-ink);padding:clamp(24px,3vw,40px)}
+.neuron h2{font-size:24px;line-height:1.2;margin:0 0 6px;font-weight:600;letter-spacing:-.01em;color:#fff}
+.neuron p{margin:0 0 22px;color:var(--code-dim);font-size:17px}
+.neuron table{width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums}
+.neuron th{font:400 16px/1.3 var(--serif);color:var(--code-dim);text-align:left;padding:0 0 8px}
+.neuron td{padding:5px 0;vertical-align:middle}
+.neuron th:nth-child(n+2){text-align:right}
+.neuron td:nth-child(n+2){text-align:right}
+.neuron input{width:6.2em;font:inherit;background:#262b30;color:#fff;border:0;border-bottom:2px solid #66b3e3;padding:8px 8px;min-height:44px;text-align:right}
+.neuron input:focus-visible{outline:3px solid #66b3e3;outline-offset:2px}
+.neuron .sum{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:20px;padding:14px 16px;background:#262b30}
+.neuron .sum span{font-size:17px;color:var(--code-dim)}
+.neuron output{font:600 clamp(48px,5vw,72px)/1 var(--serif);color:#66b3e3;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.neuron .reset{margin-top:14px;background:none;border:0;color:var(--code-ink);font:400 16px var(--serif);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0}
+.neuron .reset:hover{color:#66b3e3}
+
+/* chapters */
+.chapter{padding:clamp(72px,9vw,150px) 0}
+.chapter.alt{background:var(--step)}
+.chapter h2{font-size:clamp(34px,4.2vw,60px);line-height:1.02;letter-spacing:-.025em;font-weight:600;margin:0 0 8px;max-width:22ch;text-wrap:balance}
+.chapter .ch{font-size:19px;color:var(--ink-2);margin:0 0 32px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);align-items:start}
+.split.wide-left{grid-template-columns:1.25fr .75fr}
+.split.wide-right{grid-template-columns:.8fr 1.2fr}
+.prose p{margin:0 0 18px;max-width:36em}
+.prose ul{margin:0 0 18px;padding-left:1.2em;max-width:36em}
+.prose li{margin-bottom:6px}
+.files{font-size:16px;color:var(--ink-2)}
+pre{margin:0 0 20px;background:var(--code-bg);color:var(--code-ink);font:400 14px/1.6 var(--mono); /* taste-skill-ignore: real code */
+  padding:20px 22px;overflow-x:auto;tab-size:4}
+pre .c{color:var(--code-dim)}
+.out{background:#fff;color:var(--ink)}
+.out::before{content:attr(data-label);display:block;font:400 16px/1.3 var(--serif);color:var(--ink-2);margin-bottom:8px}
+code{font-family:var(--mono);font-size:.84em;overflow-wrap:anywhere}
+.split>*,.hero>*{min-width:0}
+figure{margin:0}
+figcaption{font-size:16px;color:var(--ink-2);margin-top:12px;max-width:40em}
+.big-num{font:600 clamp(56px,7vw,110px)/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:0}
+.big-num + p{margin-top:10px}
+
+/* softmax bars */
+.bars{display:grid;gap:14px;margin:0 0 24px;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:5.5em 1fr 4.5em;gap:14px;align-items:center;font-variant-numeric:tabular-nums}
+.bars .track{height:28px;background:var(--ground)}
+.bars .fill{height:100%;background:var(--accent);border-radius:0 4px 4px 0;transform-origin:left}
+.bars .v{text-align:right}
+
+/* chart */
+.chart-box{background:#fff;padding:clamp(18px,2.5vw,32px)}
+.chart-box h3{font-size:24px;margin:0 0 4px;font-weight:600}
+.chart-box .sub{margin:0 0 12px;font-size:16px;color:var(--ink-2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 8px;padding:0;list-style:none;font-size:16px}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend svg{width:28px;height:10px}
+#lossChart{width:100%;height:auto;display:block;touch-action:pan-y}
+#lossChart text{font-family:var(--serif);font-size:16px;fill:var(--ink-2)}
+#lossChart .lbl{font-size:16px;fill:var(--ink)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:16px;line-height:1.35;padding:8px 10px;white-space:nowrap;opacity:0;transition:opacity .12s;box-shadow:0 8px 24px -8px rgba(0,0,0,.4)} /* taste-skill-ignore: floating tooltip */
+.chart-wrap{position:relative}
+details{margin-top:16px;font-size:16px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+details table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:8px}
+details td,details th{padding:4px 14px 4px 0;text-align:right}
+details th{text-align:right;font-weight:600}
+
+/* fix callout field */
+.fix{background:var(--ink);color:var(--code-ink);padding:clamp(22px,3vw,36px);margin-top:28px}
+.fix h3{color:#fff;font-size:24px;margin:0 0 10px;font-weight:600}
+.fix p{margin:0 0 14px;max-width:40em}
+.fix pre{background:#262b30}
+
+/* slopes table */
+.slopes{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;max-width:28em;margin-bottom:20px}
+.slopes th,.slopes td{text-align:right;padding:8px 10px}
+.slopes th{font-weight:600}
+.slopes tbody tr:nth-child(odd){background:var(--ground)}
+.chapter.alt .slopes tbody tr:nth-child(odd){background:#f4f5f1}
+
+/* run + credits */
+.run{background:var(--ink);color:var(--code-ink);padding:clamp(72px,9vw,150px) 0}
+.run h2{color:#fff}
+.run .ch{color:var(--code-dim)}
+.run a{color:#8ec8ee}
+.run pre{background:#262b30}
+.run .prose p{color:var(--code-ink)}
+.credits ol{padding-left:1.3em;max-width:46em}
+.credits li{margin-bottom:12px}
+footer{padding:clamp(56px,7vw,100px) 0 48px}
+.foot-name{font-size:clamp(40px,8vw,120px);line-height:.95;letter-spacing:-.035em;font-weight:600;margin:0 0 28px}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:17px;color:var(--ink-2)}
+.foot-row a{min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere;min-width:0}
+
+/* motion: content is visible by default; JS only adds the starting state */
+.js .rise{opacity:0;transform:translateY(24px)}
+.js .rise.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+.js .bars .fill{transform:scaleX(0)}
+.js .bars.in .fill{transform:scaleX(1);transition:transform 1s var(--ease)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rise,.js .rise.in{opacity:1;transform:none;transition:none}
+  .js .bars .fill{transform:none}
+}
+
+@media (max-width:900px){
+  .hero,.split,.split.wide-left,.split.wide-right{grid-template-columns:1fr}
+  .bar nav a.nav-hide{display:none}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .bar nav a:not(.btn){display:none}
+  pre{font-size:16px;padding:16px}
+  .bars li{grid-template-columns:4.5em 1fr 4em;gap:10px}
+  .neuron input{width:5em}
+  #lossChart text{font-size:28px}
+  #lossChart .lbl{font-size:26px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap bar">
+  <a class="mark" href="#top">NNFS study notes</a>
+  <nav aria-label="Page">
+    <a class="nav-hide" href="#ch2">Chapters</a>
+    <a class="nav-hide" href="#ch6">The chapter 6 fix</a>
+    <a href="#run">Run it</a>
+    <a href="#credits">Credits</a>
+    <a class="btn" href="https://github.com/rafsunsheikh/neural_network_from_scratch">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="wrap hero" id="top" aria-labelledby="title">
+  <div>
+    <h1 id="title" class="rise">A neural network from scratch</h1>
+    <p class="lede rise" style="--d:80ms">Python and NumPy code I wrote while working through chapters 2 to 9 of <a href="https://nnfs.io">Neural Networks from Scratch in Python</a> by Harrison Kinsley and Daniel Kukieła. It goes from one neuron to a network that learns by backpropagation. Every number on this page was printed by running the code.</p>
+    <div class="hero-actions rise" style="--d:160ms">
+      <a class="btn" href="https://github.com/rafsunsheikh/neural_network_from_scratch">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        View the code on GitHub</a>
+      <a class="plain" href="#ch2">Walk through the chapters</a>
+    </div>
+  </div>
+
+  <div data-ui class="neuron rise" style="--d:220ms" aria-labelledby="neuron-title">
+    <h2 id="neuron-title">Try the chapter 2 neuron</h2>
+    <p>Change an input. The output is each input times its weight, added up, plus a bias of 2.</p>
+    <table>
+      <thead><tr><th scope="col">Input</th><th scope="col">× weight</th><th scope="col">= part</th></tr></thead>
+      <tbody id="neuronRows">
+        <tr><td><input type="number" step="0.1" value="1.0" aria-label="Input 1" data-w="0.2"></td><td>0.2</td><td>0.2</td></tr>
+        <tr><td><input type="number" step="0.1" value="2.0" aria-label="Input 2" data-w="0.8"></td><td>0.8</td><td>1.6</td></tr>
+        <tr><td><input type="number" step="0.1" value="3.0" aria-label="Input 3" data-w="-0.5"></td><td>-0.5</td><td>-1.5</td></tr>
+        <tr><td><input type="number" step="0.1" value="2.5" aria-label="Input 4" data-w="1.0"></td><td>1.0</td><td>2.5</td></tr>
+      </tbody>
+    </table>
+    <div class="sum"><span>Output, with bias 2</span><output id="neuronOut" aria-live="polite">4.8</output></div>
+    <button class="reset" type="button" id="neuronReset">Back to the book's inputs</button>
+  </div>
+</section>
+
+<section class="chapter alt" id="ch2" aria-labelledby="ch2-title">
+  <div class="wrap split wide-left">
+    <div class="prose">
+      <h2 id="ch2-title" class="rise">A neuron is a weighted sum</h2>
+      <p class="ch rise">Chapter 2: coding our first neurons</p>
+      <p class="rise">The first script adds up four inputs times four weights, plus a bias, by hand. The next ones grow that into a layer of three neurons, first with plain Python loops, then with <code>np.dot</code>, then for a batch of three samples at once.</p>
+      <pre class="rise"><span class="c"># 2.6_a_layer_of_neurons_and_batch_of_data.py</span>
+outputs = np.dot(inputs, np.array(weights).T) + biases</pre>
+      <p class="files rise">Six scripts, from <code>2.1_single_neuron.py</code> to <code>2.6_a_layer_of_neurons_and_batch_of_data.py</code>.</p>
+    </div>
+    <div>
+      <pre class="out rise" data-label="Output of 2.1 and 2.4: one neuron">4.8</pre>
+      <pre class="out rise" data-label="Output of 2.2, 2.3 and 2.5: a layer of three neurons">[4.8, 1.21, 2.385]</pre>
+      <pre class="out rise" data-label="Output of 2.6: three samples through the same layer">[[ 4.8    1.21   2.385]
+ [ 8.9   -1.81   0.2  ]
+ [ 1.41   1.051  0.026]]</pre>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3" aria-labelledby="ch3-title">
+  <div class="wrap split wide-right">
+    <div class="prose">
+      <h2 id="ch3-title" class="rise">Layers, and spiral data</h2>
+      <p class="ch rise">Chapter 3: adding layers</p>
+      <p class="rise">A second layer takes the first layer's output as its input. Then the code wraps a layer in a <code>Layer_Dense</code> class with small random weights and zero biases, and feeds it the spiral data from the book's <code>nnfs</code> package: 100 points in each of three arms.</p>
+      <pre class="rise">class Layer_Dense:
+    def __init__(self, n_inputs, n_neurons):
+        self.weights = 0.01 * np.random.randn(n_inputs, n_neurons)
+        self.biases = np.zeros((1, n_neurons))
+
+    def forward(self, inputs):
+        self.output = np.dot(inputs, self.weights) + self.biases</pre>
+      <pre class="out rise" data-label="Output of 3.1: two layers on three samples">[[ 0.5031  -1.04185 -2.03875]
+ [ 0.2434  -2.7332  -5.7633 ]
+ [-0.99314  1.41254 -0.35655]]</pre>
+    </div>
+    <figure class="rise" style="--d:120ms">
+      <img src="img/3.2_training_data.png" width="770" height="495" alt="Scatter plot of 300 points in three colours, red, green and blue, winding out from the centre as three interleaved spiral arms between minus one and one on both axes." loading="lazy">
+      <figcaption>The plot drawn by <code>3.2_training_data.py</code>. One colour per class. A straight line cannot separate these, which is why the network needs layers and a non-linear activation.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="chapter alt" id="ch4" aria-labelledby="ch4-title">
+  <div class="wrap split">
+    <div class="prose">
+      <h2 id="ch4-title" class="rise">ReLU and softmax</h2>
+      <p class="ch rise">Chapter 4: activation functions</p>
+      <p class="rise">ReLU keeps positive numbers and turns negative ones into zero. Softmax turns a layer's raw outputs into confidences that add up to one. The batch version subtracts each row's largest value first, so very large numbers cannot overflow.</p>
+      <pre class="out rise" data-label="Output of 4.1: ReLU on eight numbers">[0, 2, 0, 3.3, 0, 1.1, 2.2, 0]</pre>
+      <pre class="rise">exp_values = np.exp(inputs - np.max(inputs, axis = 1, keepdims = True))
+exp_norm = exp_values / np.sum(exp_values, axis = 1, keepdims = True)</pre>
+    </div>
+    <div class="prose">
+      <h3 class="rise" style="font-size:24px;margin:0 0 6px">Softmax of the layer from chapter 2</h3>
+      <p class="rise" style="font-size:17px;color:var(--ink-2)">Raw outputs 4.8, 1.21 and 2.385, printed by <code>4.3.1_softmax_activation_function_numpy.py</code>.</p>
+      <ul class="bars rise" aria-label="Softmax confidences">
+        <li><span>4.8</span><span class="track"><span class="fill" style="width:89.53%;display:block"></span></span><span class="v">0.8953</span></li>
+        <li><span>1.21</span><span class="track"><span class="fill" style="width:2.47%;display:block"></span></span><span class="v">0.0247</span></li>
+        <li><span>2.385</span><span class="track"><span class="fill" style="width:8.00%;display:block"></span></span><span class="v">0.0800</span></li>
+      </ul>
+      <p class="rise">Through two untrained layers on the spiral data (<code>4.4</code>), every row comes out close to one third for each class, because the network has not learned anything yet:</p>
+      <pre class="out rise" data-label="First three rows printed by 4.4">[[0.33333334 0.33333334 0.33333334]
+ [0.33333316 0.3333332  0.33333364]
+ [0.33333287 0.3333329  0.33333418]]</pre>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5" aria-labelledby="ch5-title">
+  <div class="wrap split wide-left">
+    <div class="prose">
+      <h2 id="ch5-title" class="rise">Measuring how wrong it is</h2>
+      <p class="ch rise">Chapter 5: loss and accuracy</p>
+      <p class="rise">Categorical cross-entropy looks only at the confidence given to the right class and takes its negative log. If the network gives the right class 0.7, the loss is −log(0.7) = 0.357. The class version clips predictions away from 0 and 1 so the log never breaks, and accepts labels as class numbers or one-hot rows.</p>
+      <pre class="rise">y_pred_clipped = np.clip(y_pred, 1e-7, 1 - 1e-7)
+correct_confidences = y_pred_clipped[range(samples), y_true]
+negative_log_likelihoods = -np.log(correct_confidences)</pre>
+      <pre class="out rise" data-label="Output of 5.1 and 5.2">0.35667494393873245   one sample
+0.38506088005216804   mean over three samples</pre>
+    </div>
+    <div>
+      <p class="big-num rise">1.0986</p>
+      <p class="rise">Loss of the untrained network on the spiral data (<code>5.4_accuracy.py</code>). That is log(3): the network spreads its confidence evenly over three classes. Its accuracy is <strong>0.34</strong>, about what guessing would give.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter alt" id="ch6" aria-labelledby="ch6-title">
+  <div class="wrap">
+    <div class="split wide-right">
+      <div class="prose">
+        <h2 id="ch6-title" class="rise">Random search, and a bug I fixed</h2>
+        <p class="ch rise">Chapter 6: introduction to optimization</p>
+        <p class="rise">The first way to train: nudge every weight and bias by a small random amount, keep the change if the loss went down, and go back to the best weights if it did not. It runs 10,000 times on the simpler "vertical" data set from <code>nnfs</code>.</p>
+        <p class="rise">As first committed, the script never saved the new lowest loss, so every change counted as an improvement. It also went back to the best weights without copying them, so the next nudge changed the saved copy too. The loss climbed instead of falling.</p>
+        <figure class="rise">
+          <img src="img/vertical_data.png" width="770" height="495" alt="Scatter plot of 300 points in three vertical bands: blue on the left, red in the middle and green on the right, with some overlap where the bands meet." loading="lazy">
+          <figcaption>The vertical data set chapter 6 trains on, drawn with the same seed by <code>tools/ch6_loss_curves.py</code>. Three classes side by side, much easier than the spiral.</figcaption>
+        </figure>
+      </div>
+      <div class="chart-box rise" style="--d:100ms">
+        <h3 id="chart-title">Loss over 10,000 random tries, before and after the fix</h3>
+        <p class="sub">Both runs start from the same random seed. Lower is better.</p>
+        <ul class="legend">
+          <li><svg viewBox="0 0 28 10" aria-hidden="true"><line x1="0" y1="5" x2="28" y2="5" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="5 4"/></svg>As first committed</li>
+          <li><svg viewBox="0 0 28 10" aria-hidden="true"><line x1="0" y1="5" x2="28" y2="5" stroke="#1d6fa5" stroke-width="2.5"/></svg>Fixed</li>
+        </ul>
+        <div class="chart-wrap">
+          <svg id="lossChart" viewBox="0 0 640 320" role="img" aria-labelledby="chart-title chart-desc">
+            <desc id="chart-desc">As first committed, the loss rises from 1.10 to 10.75 and accuracy ends at 0.33. After the fix, the loss falls from 1.10 to 0.17 and accuracy ends at 0.93.</desc>
+          </svg>
+          <div class="tip" id="tip" role="status"></div>
+        </div>
+        <details>
+          <summary>Show the numbers as a table</summary>
+          <table id="lossTable"><thead><tr><th scope="col">Try</th><th scope="col">Loss before</th><th scope="col">Loss after</th><th scope="col">Accuracy after</th></tr></thead><tbody></tbody></table>
+        </details>
+      </div>
+    </div>
+    <div class="fix rise">
+      <h3>The fix, three lines</h3>
+      <p>Save the new lowest loss when a try is better, and copy the best weights when going back. The test <code>test_chapter_6_random_search_keeps_the_best_weights</code> now checks that the best loss ends below 0.5. In this run it ends at 0.1728 with accuracy 0.93; before the fix it ended at 10.75 with accuracy 0.33.</p>
+      <pre>    if loss &lt; lowest_loss:
+        ...
+        lowest_loss = loss                                  <span class="c"># added</span>
+    else:
+        dense1.weights = best_dense1_weights.copy()         <span class="c"># .copy() added, same for the other three</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7" aria-labelledby="ch7-title">
+  <div class="wrap split wide-right">
+    <div class="prose">
+      <h2 id="ch7-title" class="rise">Slopes by nudging x</h2>
+      <p class="ch rise">Chapter 7: derivatives</p>
+      <p class="rise">For f(x) = 2x², move x by 0.0001, see how much f moves, and divide. That is the numerical derivative. The true slope is 4x, and the estimates land within 0.0002 of it.</p>
+      <table class="slopes rise">
+        <caption class="files" style="text-align:left;caption-side:bottom;padding-top:8px">Printed by <code>7.4_the_numerical_derivatives_full_2.py</code>, rounded to 4 places.</caption>
+        <thead><tr><th scope="col">x</th><th scope="col">Estimated slope</th><th scope="col">True slope 4x</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0.0002</td><td>0</td></tr>
+          <tr><td>1</td><td>4.0002</td><td>4</td></tr>
+          <tr><td>2</td><td>8.0002</td><td>8</td></tr>
+          <tr><td>3</td><td>12.0002</td><td>12</td></tr>
+          <tr><td>4</td><td>16.0002</td><td>16</td></tr>
+        </tbody>
+      </table>
+      <figure class="rise">
+        <img src="img/7.3_the_numerical_derivatives_full.png" width="770" height="495" alt="The curve f(x) equals 2 x squared from 0 to 5 with one orange tangent line touching it at x equals 2." loading="lazy">
+        <figcaption>The plot drawn by <code>7.3</code>: one tangent line at x = 2, with slope 8.0002.</figcaption>
+      </figure>
+    </div>
+    <figure class="rise" style="--d:120ms">
+      <img src="img/7.4_the_numerical_derivatives_full_2.png" width="770" height="495" alt="The curve f(x) equals 2 x squared from 0 to 5, with five short coloured tangent lines touching it at x equals 0, 1, 2, 3 and 4, each line steeper than the one before." loading="lazy">
+      <figcaption>The plot drawn by <code>7.4</code>: a tangent line at each of five points, built from the estimated slope.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="chapter alt" id="ch9" aria-labelledby="ch9-title">
+  <div class="wrap">
+    <div class="split">
+      <div class="prose">
+        <h2 id="ch9-title" class="rise">Backpropagation</h2>
+        <p class="ch rise">Chapter 9 (the repo has no folder for chapter 8)</p>
+        <p class="rise">The chain rule, worked by hand for one neuron with ReLU, then for a whole layer with matrices. Each piece gets a <code>backward</code> method: the dense layer, ReLU, softmax (with its Jacobian matrix), the loss, and a combined softmax and loss step that is much simpler and faster.</p>
+        <pre class="out rise" data-label="Output of 9.2: gradients of one neuron, inputs [1, -2, 3], weights [-3, -1, 2]">drelu_dx0:  -3.0      drelu_dw0:  1.0
+drelu_dx1:  -1.0      drelu_dw1:  -2.0
+drelu_dx2:  2.0       drelu_dw2:  3.0</pre>
+        <p class="rise">The gradient for a weight is its input, and the gradient for an input is its weight, because ReLU passes the gradient through unchanged when the neuron's sum (6.0) is positive.</p>
+      </div>
+      <div class="prose">
+        <pre class="rise"><span class="c"># the combined softmax and cross-entropy backward step</span>
+self.dinputs = dvalues.copy()
+self.dinputs[range(samples), y_true] -= 1
+self.dinputs = self.dinputs / samples</pre>
+        <pre class="out rise" data-label="Output of 9.12: one full forward and backward pass on the spiral data">loss: 1.0986104
+acc: 0.34
+dense1 dweights:
+ [[ 1.5766358e-04  7.8368575e-05  4.7324407e-05]
+ [ 1.8161036e-04  1.1045571e-05 -3.3096312e-05]]
+dense2 dbiases:
+ [[-1.0732794e-05 -9.4590941e-06  2.0027626e-05]]</pre>
+        <p class="rise">These gradients are what an optimizer will use to change the weights. That comes in chapter 10, after where this repo stops. A test checks that the fast combined step gives the same gradients as softmax and loss done one after the other, and another checks the dense and ReLU gradients against slopes measured by nudging, as in chapter 7.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="run" id="run" aria-labelledby="run-title">
+  <div class="wrap split">
+    <div class="prose">
+      <h2 id="run-title" class="chapter-h rise" style="font-size:clamp(34px,4.2vw,60px);line-height:1.02;letter-spacing:-.025em;margin:0 0 8px;font-weight:600">Run it yourself</h2>
+      <p class="ch rise">Python 3 with NumPy, Matplotlib and the book's <code>nnfs</code> package</p>
+      <p class="rise">Each file is a plain script: run it and it prints its result, or opens a plot. The tests run every script and check the key numbers. On the last run, all 43 tests passed (Python 3.14, NumPy 2.5.5, nnfs 0.5.1).</p>
+      <p class="rise">Small fixes were made so every chapter runs: chapter 6 above, a missing NumPy import in 9.9, wrong argument names in 9.8, a weight update in 9.7 that used the wrong gradient, and the unfinished 9.12, which now ends with a full forward and backward pass.</p>
+    </div>
+    <div>
+      <pre class="rise">git clone https://github.com/rafsunsheikh/neural_network_from_scratch
+cd neural_network_from_scratch
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install numpy matplotlib nnfs pytest
+
+python chapter_2_coding_first_neurons/2.1_single_neuron.py
+python -m pytest -q          <span class="c"># 43 passed</span>
+python tools/run_all.py      <span class="c"># rebuilds the outputs on this page</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="chapter credits" id="credits" aria-labelledby="credits-title">
+  <div class="wrap split wide-left">
+    <div class="prose">
+      <h2 id="credits-title" class="rise">Credits</h2>
+      <p class="rise">This is study code, not original research. The ideas, the examples and most of the code follow the book closely, typed out and run chapter by chapter while learning [1]. The book's own code is published under the MIT licence [2], and so is the <code>nnfs</code> package that makes the spiral and vertical data sets [3]. Those data sets are generated by code, so no outside data is used.</p>
+      <ol class="rise">
+        <li>Harrison Kinsley and Daniel Kukieła, <em>Neural Networks from Scratch in Python</em>. <a href="https://nnfs.io">nnfs.io</a></li>
+        <li>Code from the book, MIT licence, copyright Harrison Kinsley. <a href="https://github.com/Sentdex/nnfs_book">github.com/Sentdex/nnfs_book</a></li>
+        <li>The <code>nnfs</code> Python package, MIT licence, copyright 2020 Harrison Kinsley. <a href="https://github.com/Sentdex/nnfs">github.com/Sentdex/nnfs</a></li>
+        <li><!-- taste-skill-ignore: font credit, not monospace text -->Fonts: Newsreader by Production Type and JetBrains Mono by JetBrains, both under the SIL Open Font License, served from this site.</li>
+      </ol>
+    </div>
+    <div class="prose">
+      <p class="rise" style="font-size:24px;line-height:1.4">If you want to learn this properly, get the book. This page only shows what working through it looked like.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p class="foot-name">Neural network from scratch</p>
+  <div class="foot-row">
+    <span>Study code by Rafsun Sheikh, following the book by Harrison Kinsley and Daniel Kukieła.</span>
+    <a href="https://github.com/rafsunsheikh/neural_network_from_scratch">github.com/rafsunsheikh/neural_network_from_scratch</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+
+  // Live neuron: inputs times weights plus bias, as in 2.1_single_neuron.py
+  var rows = document.querySelectorAll('#neuronRows tr');
+  var out = document.getElementById('neuronOut');
+  var start = [1.0, 2.0, 3.0, 2.5];
+  function fmt(n){ return String(Math.round(n * 1e6) / 1e6); }
+  function update(){
+    var total = 2;
+    rows.forEach(function(r){
+      var inp = r.querySelector('input');
+      var v = parseFloat(inp.value);
+      if (isNaN(v)) v = 0;
+      var part = v * parseFloat(inp.dataset.w);
+      r.cells[2].textContent = fmt(part);
+      total += part;
+    });
+    out.textContent = fmt(total);
+  }
+  rows.forEach(function(r){ r.querySelector('input').addEventListener('input', update); });
+  document.getElementById('neuronReset').addEventListener('click', function(){
+    rows.forEach(function(r, i){ r.querySelector('input').value = start[i].toFixed(1); });
+    update();
+  });
+
+  // Entrances: content is visible without script; this only adds a rise.
+  var items = document.querySelectorAll('.rise, .bars');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin: '0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // Chapter 6 chart from docs/ch6-loss.json (recorded by tools/ch6_loss_curves.py)
+  var svg = document.getElementById('lossChart');
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs, parent){
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(n);
+    return n;
+  }
+  fetch('ch6-loss.json').then(function(r){ return r.json(); }).then(function(data){
+    var W = 640, H = 320, L = 44, R = 128, T = 14, B = 34;
+    var maxY = 12;
+    function x(i){ return L + (i / 9999) * (W - L - R); }
+    function y(v){ return T + (1 - v / maxY) * (H - T - B); }
+    [0, 3, 6, 9, 12].forEach(function(v){
+      el('line', {x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: '#e3e5df', 'stroke-width': 1});
+      var t = el('text', {x: L - 8, y: y(v) + 4, 'text-anchor': 'end'}); t.textContent = v;
+    });
+    [0, 2500, 5000, 7500, 10000].forEach(function(v){
+      var t = el('text', {x: x(Math.min(v, 9999)), y: H - 10, 'text-anchor': 'middle'}); t.textContent = v.toLocaleString('en');
+    });
+    function path(points){ return points.map(function(p, i){ return (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1); }).join(' '); }
+    var before = data.before.points, after = data.after.points;
+    el('path', {d: path(before), fill: 'none', stroke: '#c0392b', 'stroke-width': 2.5, 'stroke-dasharray': '6 4', 'stroke-linejoin': 'round'});
+    el('path', {d: path(after), fill: 'none', stroke: '#1d6fa5', 'stroke-width': 2.5, 'stroke-linejoin': 'round'});
+    var lb = before[before.length - 1], la = after[after.length - 1];
+    var t1 = el('text', {x: W - R + 8, y: y(lb[1]) + 5, 'class': 'lbl'}); t1.textContent = 'before ' + lb[1].toFixed(2);
+    var t2 = el('text', {x: W - R + 8, y: y(la[1]) - 4, 'class': 'lbl'}); t2.textContent = 'after ' + la[1].toFixed(2);
+
+    // table view
+    var tb = document.querySelector('#lossTable tbody');
+    for (var i = 0; i < after.length; i += 10) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + after[i][0] + '</td><td>' + before[i][1].toFixed(4) + '</td><td>' + after[i][1].toFixed(4) + '</td><td>' + after[i][2].toFixed(2) + '</td>';
+      tb.appendChild(tr);
+    }
+    var tl = document.createElement('tr');
+    tl.innerHTML = '<td>' + la[0] + '</td><td>' + lb[1].toFixed(4) + '</td><td>' + la[1].toFixed(4) + '</td><td>' + la[2].toFixed(2) + '</td>';
+    tb.appendChild(tl);
+
+    // hover crosshair and tooltip
+    var guide = el('line', {y1: T, y2: H - B, stroke: '#15181b', 'stroke-width': 1, opacity: 0});
+    var dotB = el('circle', {r: 5, fill: '#c0392b', stroke: '#fff', 'stroke-width': 2, opacity: 0});
+    var dotA = el('circle', {r: 5, fill: '#1d6fa5', stroke: '#fff', 'stroke-width': 2, opacity: 0});
+    var tip = document.getElementById('tip');
+    function show(evt){
+      var box = svg.getBoundingClientRect();
+      var px = (evt.clientX - box.left) / box.width * W;
+      var idx = Math.round((px - L) / (W - L - R) * 9999 / 100);
+      idx = Math.max(0, Math.min(after.length - 1, idx));
+      var b = before[idx], a = after[idx], gx = x(a[0]);
+      guide.setAttribute('x1', gx); guide.setAttribute('x2', gx); guide.setAttribute('opacity', .35);
+      dotB.setAttribute('cx', gx); dotB.setAttribute('cy', y(b[1])); dotB.setAttribute('opacity', 1);
+      dotA.setAttribute('cx', gx); dotA.setAttribute('cy', y(a[1])); dotA.setAttribute('opacity', 1);
+      tip.innerHTML = 'Try ' + a[0].toLocaleString('en') + '<br>Before: loss ' + b[1].toFixed(3) + '<br>After: loss ' + a[1].toFixed(3) + ', accuracy ' + a[2].toFixed(2);
+      var left = gx / W * box.width;
+      tip.style.left = Math.min(left + 12, box.width - 210) + 'px';
+      tip.style.top = '12px';
+      tip.style.opacity = 1;
+    }
+    function hide(){ tip.style.opacity = 0; guide.setAttribute('opacity', 0); dotA.setAttribute('opacity', 0); dotB.setAttribute('opacity', 0); }
+    svg.addEventListener('pointermove', show);
+    svg.addEventListener('pointerleave', hide);
+  }).catch(function(){
+    var t = el('text', {x: 20, y: 40}); t.textContent = 'The chart data could not be loaded. The table below the chart is empty too.';
+  });
+})();
+</script>
+</body>
+</html>
