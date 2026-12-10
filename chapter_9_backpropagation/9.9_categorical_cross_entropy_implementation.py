@@ -1,3 +1,6 @@
+import numpy as np
+
+
 class Loss:
 
     def calculate(self, output, y):

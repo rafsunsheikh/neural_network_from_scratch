@@ -2,6 +2,8 @@ import numpy as np
 import nnfs
 from nnfs.datasets import spiral_data, vertical_data
 
+nnfs.init()
+
 class Layer_Dense:
 
     def __init__(self, n_inputs, n_neurons):
@@ -86,9 +88,13 @@ for iteration in range(10000):
         best_dense1_biases = dense1.biases.copy()
         best_dense2_weights = dense2.weights.copy()
         best_dense2_biases = dense2.biases.copy()
+        lowest_loss = loss
 
-    else: 
-        dense1.weights = best_dense1_weights
-        dense1.biases = best_dense1_biases
-        dense2.weights = best_dense2_weights
-        dense2.biases = best_dense2_biases
+    else:
+        # Go back to the best weights found so far. Copy them, because the
+        # next "+=" changes the array in place and would change the saved
+        # best weights too.
+        dense1.weights = best_dense1_weights.copy()
+        dense1.biases = best_dense1_biases.copy()
+        dense2.weights = best_dense2_weights.copy()
+        dense2.biases = best_dense2_biases.copy()

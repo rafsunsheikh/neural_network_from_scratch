@@ -22,7 +22,7 @@ drelu[layer_outputs <= 0] = 0
 
 dinputs = np.dot(drelu, weights.T)
 
-dweights = np.dot(inputs.T, dvalues)
+dweights = np.dot(inputs.T, drelu)
 
 dbiases = np.sum(drelu, axis = 0, keepdims = True)
 
