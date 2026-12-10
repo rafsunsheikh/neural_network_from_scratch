@@ -2,7 +2,7 @@ import numpy as np
 
 class Layer_Dense:
 
-    def __init__(self, inputs, neurons):
+    def __init__(self, n_inputs, n_neurons):
         # Initialize weights and biases
         self.weights = 0.01 * np.random.randn(n_inputs, n_neurons)
         self.biases = np.zeros((1, n_neurons))
@@ -22,10 +22,10 @@ class Layer_Dense:
 
 class Activation_ReLU:
     def forward(self, inputs):
+        # Remember the inputs: backward() needs them
+        self.inputs = inputs
         self.output = np.maximum(0, inputs)
 
     def backward(self, dvalues):
         self.dinputs = dvalues.copy()
         self.dinputs[self.inputs <= 0] = 0
-
-
