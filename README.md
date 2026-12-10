@@ -68,6 +68,6 @@ Two helper scripts make the numbers and pictures on the project page:
 
 ## Licence
 
-This repository does not have a licence yet. Until one is added, the default
-copyright rules apply to my own changes. The code that follows the book stays
-under the book's MIT licence (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+My own code and changes are under the MIT licence (see [LICENSE](LICENSE)).
+The code that follows the book stays under the book's MIT licence, with its own
+copyright notice (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
